@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "marketplace-maintenance",
+  "version": "0.1.0",
+  "description": "Creer et publier des skills portables dans le marketplace",
+  "author": {
+    "name": "lapasque"
+  },
+  "repository": "https://github.com/lapasque/peakpatterns-agentia-marketplace",
+  "keywords": ["agent-skills", "marketplace", "portable"]
+}
