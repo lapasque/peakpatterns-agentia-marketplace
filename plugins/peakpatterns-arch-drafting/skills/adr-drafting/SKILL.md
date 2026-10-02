@@ -1,5 +1,5 @@
 ---
-name: redaction-adr
+name: adr-drafting
 description: "Rédige une proposition d'Architecture Decision Record (ADR) U TECH en français, à partir d'un contexte et de pistes de solutions, selon le modèle Confluence, et propose de la publier dans Confluence sous une page mère avec l'étiquette adr. À utiliser pour créer, compléter, publier ou reformuler une ADR, comparer des options d'architecture, ou préparer une décision d'architecte sans la valider à sa place."
 argument-hint: "Contexte, produit/projet, problématique et pistes envisagées (ajouter « publier dans Confluence » si besoin)"
 ---

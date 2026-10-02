@@ -7,13 +7,13 @@ Marketplace de plugins IA pour les equipes techniques. Chaque plugin publie ici 
 | Plugin | Skill | Usage |
 | --- | --- | --- |
 | [marketplace-maintenance](plugins/marketplace-maintenance/) | [publish-portable-skill](plugins/marketplace-maintenance/skills/publish-portable-skill/SKILL.md) | Concevoir, verifier et publier un nouveau skill portable dans ce registre. |
-| [peakpatterns-adr-drafting](plugins/peakpatterns-adr-drafting/) | [redaction-adr](plugins/peakpatterns-adr-drafting/skills/redaction-adr/SKILL.md) | Rediger des propositions d'ADR U TECH, avec modele Markdown et reference PDF. |
+| [peakpatterns-arch-drafting](plugins/peakpatterns-arch-drafting/) | [adr-drafting](plugins/peakpatterns-arch-drafting/skills/adr-drafting/SKILL.md) | Rediger des propositions d'ADR U TECH, avec modele Markdown et reference PDF. |
 
 ## Installer
 
 - **VS Code / GitHub Copilot** : ajouter `lapasque/peakpatterns-agentia-marketplace` au parametre `chat.plugins.marketplaces`, puis chercher `@agentPlugins` dans la vue Extensions et installer le plugin souhaite. Activer `chat.plugins.enabled` si besoin. L'acces au depot prive necessite une authentification GitHub.
-- **GitHub Copilot CLI** : `copilot plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, puis `copilot plugin install peakpatterns-adr-drafting@peakpatterns-agentia-marketplace`.
-- **Claude Code** : `/plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, puis `/plugin install peakpatterns-adr-drafting@peakpatterns-agentia-marketplace`. Le catalogue et le manifeste Claude du plugin sont distincts du manifeste Agent Plugins 1.0.
+- **GitHub Copilot CLI** : `copilot plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, puis `copilot plugin install peakpatterns-arch-drafting@peakpatterns-agentia-marketplace`.
+- **Claude Code** : `/plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, puis `/plugin install peakpatterns-arch-drafting@peakpatterns-agentia-marketplace`. Le catalogue et le manifeste Claude du plugin sont distincts du manifeste Agent Plugins 1.0.
 
 Les fonctions portables sont les skills et les serveurs MCP. L'installation et la decouverte des marketplaces dependent du client ; ne supposez pas que les autres composants d'un client sont portables.
 
@@ -28,11 +28,11 @@ plugins/
     skills/
       publish-portable-skill/
         SKILL.md
-  peakpatterns-adr-drafting/
+  peakpatterns-arch-drafting/
     plugin.json
     .claude-plugin/plugin.json
     skills/
-      redaction-adr/
+      adr-drafting/
         SKILL.md
         assets/template.md
         references/patterns-echanges-v3.6.pdf
