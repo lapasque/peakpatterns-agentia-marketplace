@@ -34,7 +34,7 @@ plugins/
     skills/
       redaction-adr/
         SKILL.md
-        template.md
+        assets/template.md
         references/patterns-echanges-v3.6.pdf
 ```
 

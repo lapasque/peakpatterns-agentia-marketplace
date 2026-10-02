@@ -1,6 +1,6 @@
 {
   "name": "peakpatterns-adr-drafting",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Rediger des propositions d'ADR U TECH selon le modele Confluence",
   "author": {
     "name": "lapasque"
