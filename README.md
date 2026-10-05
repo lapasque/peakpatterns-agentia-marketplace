@@ -7,7 +7,7 @@ Marketplace de plugins IA pour les equipes techniques. Chaque plugin publie ici 
 | Plugin | Skill | Usage |
 | --- | --- | --- |
 | [marketplace-maintenance](plugins/marketplace-maintenance/) | [publish-portable-skill](plugins/marketplace-maintenance/skills/publish-portable-skill/SKILL.md) | Concevoir, verifier et publier un nouveau skill portable dans ce registre. |
-| [peakpatterns-arch-drafting](plugins/peakpatterns-arch-drafting/) | [adr-drafting](plugins/peakpatterns-arch-drafting/skills/adr-drafting/SKILL.md) | Rediger des propositions d'ADR U TECH, avec modele Markdown et reference PDF. |
+| [peakpatterns-arch-drafting](plugins/peakpatterns-arch-drafting/) | [adr-drafting](plugins/peakpatterns-arch-drafting/skills/adr-drafting/SKILL.md), [create_jira_multiprojects](plugins/peakpatterns-arch-drafting/skills/create_jira_multiprojects/SKILL.md) | Rediger des ADR U TECH et des fiches Jira multi-projets. |
 
 ## Installer
 
@@ -36,6 +36,12 @@ plugins/
         SKILL.md
         assets/template.md
         references/patterns-echanges-v3.6.pdf
+      create_jira_multiprojects/
+        SKILL.md
+        assets/
+          template_epic.md
+          template_jira_config.md
+          template_userstory.md
 ```
 
 Pour ajouter un plugin ou un skill, voir [CONTRIBUTING.md](CONTRIBUTING.md). Aucun skill personnel n'est publie sans une verification de ses dependances, secrets et droits de redistribution.
