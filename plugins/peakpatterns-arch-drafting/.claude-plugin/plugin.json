@@ -1,7 +1,7 @@
 {
   "name": "peakpatterns-arch-drafting",
-  "version": "0.3.0",
-  "description": "Skills de redaction d'architecture et de fiches Jira multi-projets",
+  "version": "0.4.0",
+  "description": "Architecture decision records and multi-project Jira issues / ADR d'architecture et fiches Jira multi-projets",
   "author": {
     "name": "lapasque"
   }
