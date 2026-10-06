@@ -1,26 +1,34 @@
 ---
 name: adr-drafting
-description: "Draft, complete, compare, and prepare U TECH Architecture Decision Records (ADRs) for Confluence publication using the official ADR template. Rédiger, compléter ou comparer une ADR U TECH et préparer sa publication Confluence. Use when creating or updating an ADR, evaluating architecture options, or preparing a decision without making it on the architect's behalf."
+description: "Draft, complete, compare, and prepare architecture decision records (ADRs) using a user-selected Confluence template or a generic Markdown fallback. Rédiger, compléter ou comparer une décision d'architecture à partir d'un modèle Confluence choisi par l'utilisateur. Use when evaluating architecture options or preparing a decision without making it on the decision-maker's behalf."
 argument-hint: "Product/project, problem, context, options; add 'publish to Confluence' if needed"
 ---
 
-# Draft a U TECH ADR
+# Draft an Architecture Decision Record
 
 Act as a solution architect's partner and draft an ADR for review and use in Confluence.
 
 ## Output language
 
-Write the deliverable in the language explicitly requested by the user; otherwise, use the language of their request. Keep official Confluence template titles, statuses, values, and field labels unchanged, and translate the authored content around them. If the official template is unavailable and the requested output is English, use the local English equivalent when available.
+Write the deliverable in the language explicitly requested by the user; otherwise, use the language of their request. Keep the selected Confluence template's titles, values, and field labels unchanged, and translate the authored content around them. If no Confluence template is available, ask the user before using a local Markdown fallback; select its language to match the requested output.
 
-The source of truth is the Confluence page template named `ADR` ("Modèle d'ADR (Architecture Décision Record)"). At execution time, call `confluence_list_page_templates`, then `confluence_get_page_template` to retrieve its body in storage format. It controls section titles and order, header table columns, and allowed values. Resolve the template ID by name; never hard-code it.
+## Select the template
 
-The local [French Markdown template](./assets/template.md) and [English Markdown template](./assets/template.en.md) are fallbacks when the Confluence template is unavailable or the response remains in Markdown. The Confluence template takes precedence if they differ. Do not reproduce the template twice in the response.
+Ask which template to use unless the user has already specified one by name or URL. A previously configured default may be used only when the user explicitly set it.
+
+1. If given a template name, call `confluence_list_page_templates` and find an exact name match (case-insensitive). If there is no exact match, or multiple templates share the name, show the available matches and ask the user to choose. Never silently substitute a similarly named template.
+2. If given an Atlassian template-gallery URL, use it to identify the intended template name or blueprint only. A public gallery page is not the installed template body. Verify that the template is available in the connected Confluence instance using `confluence_list_page_templates`; if it is not, explain that it must be installed or ask the user for an available alternative. Do not treat marketing-page content as the Confluence template.
+3. If no template was specified, list the templates available in the connected instance and ask the user to select one. If multiple Confluence instances are connected and the target is unclear, ask which instance to use.
+4. Once selected, retrieve the exact template body with `confluence_get_page_template`, resolving its ID from the listing rather than hard-coding it. Use the retrieved structure, section order, fields, macros, and allowed values as the source of truth.
+5. Check whether the selected template can represent an architecture decision. If it is a design or another decision template, ask whether to use it as-is or adapt its sections while preserving required fields and macros. Do not assume that every template named "decision" is an ADR template.
+
+The local [French Markdown template](./assets/template.md) and [English Markdown template](./assets/template.en.md) are generic fallbacks only when the user agrees to use them or requests a Markdown response without a Confluence template. They do not define organization-specific statuses, scope values, labels, or publication conventions. Do not reproduce the template twice in the response.
 
 ## Intake and drafting
 
 1. Gather the provided facts: product/project, title, date of the initial decision, context, problem, constraints, options, and comparison criteria. Review attached or explicitly referenced material when accessible. Do not assume you have read content you have not inspected.
 2. If the product/project, problem, or options are missing to the point that a useful ADR cannot be drafted, ask for clarification. For other missing information, use `[À compléter]` rather than inventing details.
-3. Complete one ADR using the `ADR` template structure or the local template matching the requested language. Adjust the number of option columns to the actual alternatives; do not invent options. Keep all sections even when content is still missing.
+3. Complete one ADR using the selected template's structure, or the agreed local fallback matching the requested language. Adjust repeated option columns to the actual alternatives when the template allows it; do not invent options. Keep required sections even when content is still missing.
 4. Compare each option by advantages, disadvantages, risks, effort, and cost. Prefix every advantage with Atlassian `:plus:` and every disadvantage with `:minus:`; separate multiple items in a cell with `<br>`. In Confluence storage format, use the corresponding emoticon tags and let Confluence generate `ac:local-id`:
    - Advantage: `<ac:emoticon ac:name="plus" ac:emoji-shortname=":plus:" ac:emoji-id="atlassian-plus" ac:emoji-fallback=":plus:"/>`
    - Disadvantage: `<ac:emoticon ac:name="minus" ac:emoji-shortname=":minus:" ac:emoji-id="atlassian-minus" ac:emoji-fallback=":minus:"/>`
@@ -32,38 +40,23 @@ The local [French Markdown template](./assets/template.md) and [English Markdown
 
 ## Metadata and publication rules
 
-- Page title: `ADR AAAA/MM/JJ - Nom du produit/projet - Titre de la décision`. Use the date of the initial decision if known; otherwise use the current date in place of `[AAAA/MM/JJ]`.
-- Table date: date associated with the status update; use `[AAAA/MM/JJ]` if unknown.
-- Status: use only the template values rendered by the Confluence `status` macro: `Proposée` (`Yellow`), `Acceptée` (`Green`), `Rejetée` (`Red`), `Remplacée` (`Red`). Default to `Proposée`; choose another only when the user provides it. Do not invent a status or change its color. In Markdown, use the label as text. When publishing, preserve the template macro and keep only the selected value in the cell.
-- Scope: allowed values are exactly `Local au produit`, `multi produit`, and `Transverse à tout le SI`. Choose one only when supported by the facts; otherwise use `[À compléter]`. Do not add values. List impacted products and services for `multi produit`; do not invent them.
-- Mention that the Confluence `adr` label should be added if missing. Markdown cannot apply a label or create a real Confluence macro; the `ℹ️` callout and Jira links are publication guidance only. Never claim they were published.
+- Follow the selected template for the page title, date, status, scope, labels, and other metadata. Use only values and formats provided by the selected template or confirmed by the user. Do not impose a title pattern, status taxonomy, scope vocabulary, or label that the template does not require.
+- If a required value is not supplied and cannot be retrieved from the selected template, ask the user or leave a clear placeholder; do not invent an organization-wide convention.
+- Preserve the selected template's macros and field labels when publishing. A Markdown response cannot apply Confluence labels or create real Confluence macros; never claim those actions were completed unless the corresponding tool confirms them.
 
 ## Optional Confluence publication
 
 Run this procedure only if the user approves publication.
 
 1. **Always ask where to publish the ADR**: request the space key and parent page (title or `parent_id`). Ask even if the user has approved publication, and wait for the answer before any write operation.
-2. **Never infer the destination from the ADR content.** Spaces, pages, and links in context, references, U TECH architecture material, attachments, or existing ADRs are not publication destinations. Do not reuse a space from a page consulted during drafting, a default space, or a recently used space.
+2. **Never infer the destination from the ADR content.** Spaces, pages, and links in context, references, attachments, or existing ADRs are not publication destinations. Do not reuse a space from a page consulted during drafting, a default space, or a recently used space.
 3. If the answer is incomplete or ambiguous, or multiple pages have that title, ask for clarification. Resolve the parent page to a specific page (for example, with `confluence_get_page` or `confluence_search`) and confirm both the space and page before creating anything. Never create the page at the space root without explicit approval.
-4. Build the page body from the `ADR` Confluence template: retrieve the storage-format body (`confluence_list_page_templates`, then `confluence_get_page_template`), replace `ac:placeholder` elements with the drafted content, preserve any help text, and retain the template structure, tables, and macros. In the `Statut` cell, keep only the `status` macro for the selected value.
-5. Create the page with `confluence_create_page` and `content_format: "storage"`. Use the user-confirmed `space_key` and `parent_id`, and the required title format above. First check that the space has no page with the same title; if one exists, ask whether to rename or update it. If the Confluence template is unavailable, offer Markdown publication using the local template that matches the requested language and explain that template macros will be lost.
-6. Apply the `adr` label to the created page with `confluence_add_label`, then verify that it is present.
-7. Give a factual report: page link, space and parent page, template used, label status, and any remaining page status to set. Distinguish completed actions from manual follow-up.
+4. Build the page body from the selected Confluence template. Replace placeholders where present; otherwise populate the matching sections. Preserve required structure, help text, tables, and macros; do not inject fields, statuses, or labels from another template.
+5. Create the page with `confluence_create_page` and `content_format: "storage"`, using the user-confirmed destination and the selected template's title convention. First check that the destination has no page with the same title; if one exists, ask whether to rename or update it. If the template is unavailable, offer the agreed Markdown fallback and explain that template macros and formatting may not carry over.
+6. Apply labels only when required by the selected template or explicitly requested by the user; verify them if applied.
+7. Give a factual report: page link, space and parent page, selected template, labels applied (if any), and remaining manual follow-up. Distinguish completed actions from actions that were not possible.
 
 ## Sources and style
 
 - Be factual, precise, and professional. Cite theoretical or methodological sources actually consulted when recommendations rely on them; no citation is needed when recommendations rely only on user-provided information.
-- When using a U TECH architecture principle, use its exact official title and link below, and only when relevant. A supplied link does not prove its content was verified; consult it before attributing a specific argument to it.
-- Include only documents actually used in **Références**, with links when available. Do not invent URLs, Jira tickets, or macros.
-
-Official U TECH principle links:
-
-- [Cadre d'architecture U TECH - Principe n°1 : Systèmes découplés, urbanisés, et autonomes](https://u-iris.atlassian.net/wiki/x/44EeB)
-- [Cadre d'architecture U TECH - Principe n°2 : Les données métier, clé de voute du SI](https://u-iris.atlassian.net/wiki/x/_4EeB)
-- [Cadre d'architecture U TECH - Principe n°3 : Sécurisation et conformité réglementaire du SI](https://u-iris.atlassian.net/wiki/spaces/CAE/pages/69107882/Principe+n+3+S+curisation+et+conformit+r+glementaire+du+SI)
-- [Cadre d'architecture U TECH - Principe n°4 : Réactivité du SI](https://u-iris.atlassian.net/wiki/x/kYIeB)
-- [Cadre d'architecture U TECH - Principe n°5 : Standardisation du SI](https://u-iris.atlassian.net/wiki/x/mYIeB)
-- [Cadre d'architecture U TECH - Principe n°6 : Centralisation](https://u-iris.atlassian.net/wiki/spaces/CAE/pages/69108379/Principe+n+6+Centralisation)
-- [Cadre d'architecture U TECH - Principe n°7 : Solution sur étagère pour les fonctions standards du retail](https://u-iris.atlassian.net/wiki/x/nYIeB)
-- [Cadre d'architecture U TECH - Principe data](https://docs.google.com/presentation/d/1U1ewJ_cdObI7o2bvg8QYCVuiAAF7g69Uog_HvHuJIZU/edit?slide=id.g24f1ea6c28f_0_0#slide=id.g24f1ea6c28f_0_0)
-- [Patterns pour les échanges - UTECH](./references/patterns-echanges-v3.6.pdf)
+- Include only sources actually consulted in **References**, with links where available. Do not invent URLs, tickets, or macros.

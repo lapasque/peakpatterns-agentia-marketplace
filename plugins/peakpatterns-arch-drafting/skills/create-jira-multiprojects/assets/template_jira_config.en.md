@@ -16,15 +16,13 @@
 
 | Attribute | Value | Required |
 |---|---|---|
-| Priority | [see allowed values] | Yes (here or per project) |
-| Target status | [e.g. To Do, In Progress] | No |
-| Assignee | [email or display name] | No |
-| Labels | [e.g. Renovation_technique] | No |
-| Product team | [e.g. 410730 - Transport et Emballage] | No |
-| Team | [e.g. Transport&Emballages] | No |
-| Requester | [e.g. SSI] | No |
-| Component(s) | [e.g. Component name] | No |
-| Due date | [YYYY-MM-DD] | No |
+| Priority | [exact value exposed by Jira, if applicable] | Per Jira schema |
+| Target status | [exact workflow value, if applicable] | No |
+| Assignee | [identifier accepted by Jira, if applicable] | No |
+| Labels | [values, if applicable] | No |
+| Component(s) | [exact names available in the project, if applicable] | No |
+| Due date | [YYYY-MM-DD, if applicable] | No |
+| Other Jira fields | [display name and exact value, according to the project schema] | Per Jira schema |
 
 ## 🗂️ Target projects
 
@@ -33,35 +31,22 @@
 
 | Attribute | Value |
 |---|---|
-| Project key | [e.g. TRANSEMB] |
-| Parent Epic (Story only) | [e.g. TRANSEMB-1234] |
+| Project key | [target project key] |
+| Parent Epic (Story only) | [key of an existing Epic, if applicable] |
 
 ### Project 2
 
 | Attribute | Value |
 |---|---|
-| Project key | [e.g. MSI] |
+| Project key | [target project key] |
 | Parent Epic (Story only) | [xxx] |
-| Priority | [override, e.g. 4 - Normale] |
+| Priority | [override, exact value available in Jira] |
 | Component(s) | [override] |
 
-## 🎚️ Allowed priority values
+## 🎚️ Values exposed by Jira
 
-Priority values depend on the Jira project's priority scheme. Preserve the exact value returned by Jira; do not translate or infer values.
-
-| Numbered scheme | Simplified scheme |
-|---|---|
-| 1 - Immediate | Immediate |
-| 2 - Urgente | Urgente |
-| 3 - Elevee | Elevee |
-| 4 - Normale | Normale |
-| 5 - Basse | |
-| 6 - Mineure | |
-| 7 - Négligeable | |
-| 8 - A definir | |
-| Critique | |
-| Bloqueur | |
+Required fields and allowed values depend on the issue type and project. The skill checks them with Jira before asking for creation confirmation. Never invent or translate field names or option values.
 
 ## 🔄 Target status
 
-Jira always creates an issue in the workflow's initial status. If another status is requested, apply a transition immediately after creation. Available statuses depend on the project's workflow and issue type.
+Jira creates issues in the workflow's initial status. If another status is requested and a transition is available, apply it after creation with the user's approval. Statuses depend on the project's workflow and issue type.

@@ -9,15 +9,15 @@
   },
   "plugins": [
     {
-      "name": "marketplace-maintenance",
+      "name": "peakpatterns-marketplace-maintenance",
       "description": "Creer et publier des skills portables dans le marketplace",
-      "version": "0.1.0",
-      "source": "./plugins/marketplace-maintenance"
+      "version": "0.2.0",
+      "source": "./plugins/peakpatterns-marketplace-maintenance"
     },
     {
       "name": "peakpatterns-arch-drafting",
-      "description": "Architecture decision records and multi-project Jira issues / ADR d'architecture et fiches Jira multi-projets",
-      "version": "0.4.0",
+      "description": "Architecture decision records and multi-project Jira issues / Décisions d'architecture et fiches Jira multi-projets",
+      "version": "0.5.0",
       "source": "./plugins/peakpatterns-arch-drafting"
     }
   ]

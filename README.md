@@ -12,24 +12,22 @@ Les skills prennent en charge le français et l'anglais lorsqu'un gabarit locali
 
 | Plugin | Skill | Usage |
 | --- | --- | --- |
-| [marketplace-maintenance](plugins/marketplace-maintenance/) | [publish-portable-skill](plugins/marketplace-maintenance/skills/publish-portable-skill/SKILL.md) | Concevoir, verifier et publier un nouveau skill portable dans ce registre. |
-| [peakpatterns-arch-drafting](plugins/peakpatterns-arch-drafting/) | [adr-drafting](plugins/peakpatterns-arch-drafting/skills/adr-drafting/SKILL.md), [create-jira-multiprojects](plugins/peakpatterns-arch-drafting/skills/create-jira-multiprojects/SKILL.md) | Draft U TECH ADRs and multi-project Jira issues / Rediger des ADR U TECH et des fiches Jira multi-projets. |
+| [peakpatterns-marketplace-maintenance](plugins/peakpatterns-marketplace-maintenance/) | [publish-portable-skill](plugins/peakpatterns-marketplace-maintenance/skills/publish-portable-skill/SKILL.md) | Concevoir, verifier et publier un nouveau skill portable dans ce registre. |
+| [peakpatterns-arch-drafting](plugins/peakpatterns-arch-drafting/) | [adr-drafting](plugins/peakpatterns-arch-drafting/skills/adr-drafting/SKILL.md), [create-jira-multiprojects](plugins/peakpatterns-arch-drafting/skills/create-jira-multiprojects/SKILL.md) | Draft architecture decision records and multi-project Jira issues / Rediger des décisions d'architecture et des fiches Jira multi-projets. |
 
-## Installer
-
-- **VS Code / GitHub Copilot** : ajouter `lapasque/peakpatterns-agentia-marketplace` au parametre `chat.plugins.marketplaces`, puis chercher `@agentPlugins` dans la vue Extensions et installer le plugin souhaite. Activer `chat.plugins.enabled` si besoin. L'acces au depot prive necessite une authentification GitHub.
-- **GitHub Copilot CLI** : `copilot plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, puis `copilot plugin install peakpatterns-arch-drafting@peakpatterns-agentia-marketplace`.
-- **Claude Code** : `/plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, puis `/plugin install peakpatterns-arch-drafting@peakpatterns-agentia-marketplace`. Le catalogue et le manifeste Claude du plugin sont distincts du manifeste Agent Plugins 1.0.
+- **VS Code / GitHub Copilot**: add `lapasque/peakpatterns-agentia-marketplace` to the `chat.plugins.marketplaces` setting, then search for `@agentPlugins` in the Extensions view and install the desired plugin. Enable `chat.plugins.enabled` if needed. Access to the private repository requires GitHub authentication.
+- **GitHub Copilot CLI**: run `copilot plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, then `copilot plugin install peakpatterns-arch-drafting@peakpatterns-agentia-marketplace`.
+- **Claude Code**: run `/plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, then `/plugin install peakpatterns-arch-drafting@peakpatterns-agentia-marketplace`. The Claude catalog and plugin manifest are separate from the Agent Plugins 1.0 manifest.
 - **Copilot cloud agent**: repository skills are discovered from `.github/skills/`, `.claude/skills/`, or `.agents/skills/`. Marketplace plugin installation and cloud-agent skill discovery are separate; copy a skill to a supported location if the plugin is not installed for that experience.
 
-Les fonctions portables sont les skills et les serveurs MCP. L'installation et la decouverte des marketplaces dependent du client ; ne supposez pas que les autres composants d'un client sont portables.
+The portable components are skills and MCP servers. Marketplace installation and discovery depend on the client; do not assume that other client components are portable.
 
 ## Structure
 
 ```text
 .claude-plugin/marketplace.json
 plugins/
-  marketplace-maintenance/
+  peakpatterns-marketplace-maintenance/
     plugin.json
     .claude-plugin/plugin.json
     skills/
@@ -43,7 +41,6 @@ plugins/
         SKILL.md
         assets/template.md
         assets/template.en.md
-        references/patterns-echanges-v3.6.pdf
       create-jira-multiprojects/
         SKILL.md
         assets/
@@ -55,4 +52,4 @@ plugins/
           template_userstory.en.md
 ```
 
-Pour ajouter un plugin ou un skill, voir [CONTRIBUTING.md](CONTRIBUTING.md). Aucun skill personnel n'est publie sans une verification de ses dependances, secrets et droits de redistribution.
+To add a plugin or skill, see [CONTRIBUTING.md](CONTRIBUTING.md). Before publishing a personal skill, check its dependencies, secrets, and redistribution rights.

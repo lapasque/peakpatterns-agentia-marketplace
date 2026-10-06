@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "marketplace-maintenance",
-  "version": "0.1.0",
+  "name": "peakpatterns-marketplace-maintenance",
+  "version": "0.2.0",
   "description": "Creer et publier des skills portables dans le marketplace",
   "author": {
     "name": "lapasque"

@@ -1,18 +1,15 @@
-**Nom de la page :** ADR [AAAA/MM/JJ] - [Nom du produit/projet] - [Titre de la décision]
+# [Titre de la décision]
 
-*Équivalent Markdown du modèle de page Confluence `ADR`, à utiliser si ce modèle n'est pas accessible. En cas d'écart, le modèle Confluence fait foi.*
+*Gabarit Markdown générique de repli. À utiliser avec l'accord de l'utilisateur si le modèle Confluence choisi n'est pas accessible. Adapter les métadonnées et rubriques au processus de décision de l'organisation.*
 
-*Si l'étiquette `adr` est absente dans Confluence, l'ajouter pour tracer les ADR dans la page centrale.*
-
-| Date | Statut | Instance de décision | Portée | Produits et services impactés |
-| --- | --- | --- | --- | --- |
-| [AAAA/MM/JJ] | Proposée | [À compléter] | [À compléter] | [À compléter si portée multi produit] |
-
-*Statuts possibles : Proposée, Acceptée, Rejetée, Remplacée (macro `status` dans Confluence).*
+| Métadonnée (si applicable) | Valeur |
+| --- | --- |
+| Date | [À compléter si requise] |
+| Statut | [Valeur définie par le processus de décision, si applicable] |
 
 # **Décision**
 
-[À compléter par l'architecte]
+[À compléter par le décideur, lorsque la décision est prise]
 
 # **Contexte**
 
@@ -35,7 +32,7 @@
 
 [Recommandations argumentées, distinctes de la décision de l'architecte]
 
-> ℹ️ **Justification de la décision**
+> **Justification de la décision**
 >
 > [À compléter après décision]
 
@@ -45,9 +42,9 @@
 
 # **Dettes**
 
-| Dette induite par la décision | N° Ticket JIRA pour suivi |
+| Dette induite par la décision (si applicable) | Référence de suivi (si applicable) |
 | --- | --- |
-| [Description, si une dette est identifiée] | [Ticket Jira, s'il existe] |
+| [Description] | [Référence] |
 
 # **Références**
 

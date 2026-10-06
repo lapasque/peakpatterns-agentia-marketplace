@@ -16,15 +16,13 @@
 
 | Attribut | Valeur | Obligatoire |
 |---|---|---|
-| Priorité | [voir valeurs autorisées] | Oui (ici ou par projet) |
-| État cible | [ex. À faire, En cours] | Non |
-| Personne assignée | [email ou nom affiché] | Non |
-| Étiquettes (tags) | [ex. Renovation_technique] | Non |
-| Equipe produit | [ex. 410730 - Transport et Emballage] | Non |
-| Team | [ex. Transport&Emballages] | Non |
-| Demandeur | [ex. SSI] | Non |
-| Composant(s) | [ex. Nom du composant] | Non |
-| Date d'échéance | [AAAA-MM-JJ] | Non |
+| Priorité | [valeur exacte proposée par Jira, si applicable] | Selon le schéma Jira |
+| État cible | [valeur exacte du workflow, si applicable] | Non |
+| Personne assignée | [identifiant accepté par Jira, si applicable] | Non |
+| Étiquettes (tags) | [valeurs, si applicable] | Non |
+| Composant(s) | [noms exacts disponibles dans le projet, si applicable] | Non |
+| Date d'échéance | [AAAA-MM-JJ, si applicable] | Non |
+| Autres champs Jira | [nom affiché du champ et valeur exacte, selon le schéma du projet] | Selon le schéma Jira |
 
 ## 🗂️ Projets cibles
 
@@ -33,35 +31,22 @@
 
 | Attribut | Valeur |
 |---|---|
-| Code projet | [ex. TRANSEMB] |
-| Epic parente (Story uniquement) | [ex. TRANSEMB-1234] |
+| Code projet | [clé du projet cible] |
+| Epic parente (Story uniquement) | [clé d'Epic existante, si applicable] |
 
 ### Projet 2
 
 | Attribut | Valeur |
 |---|---|
-| Code projet | [ex. MSI] |
+| Code projet | [clé du projet cible] |
 | Epic parente (Story uniquement) | [xxx] |
-| Priorité | [surcharge, ex. 4 - Normale] |
+| Priorité | [surcharge, valeur exacte disponible dans Jira] |
 | Composant(s) | [surcharge] |
 
-## 🎚️ Valeurs de priorité autorisées
+## 🎚️ Valeurs proposées par Jira
 
-Les valeurs disponibles dépendent du schéma de priorités du projet Jira.
-
-| Schéma numéroté | Schéma simplifié |
-|---|---|
-| 1 - Immediate | Immediate |
-| 2 - Urgente | Urgente |
-| 3 - Elevee | Elevee |
-| 4 - Normale | Normale |
-| 5 - Basse | |
-| 6 - Mineure | |
-| 7 - Négligeable | |
-| 8 - A definir | |
-| Critique | |
-| Bloqueur | |
+Les champs obligatoires et les valeurs autorisées dépendent du type de ticket et du projet. Le skill les vérifie auprès de Jira avant la confirmation de création. N'invente pas et ne traduis pas les noms de champs ou les options.
 
 ## 🔄 État cible
 
-Jira crée toujours le ticket dans l'état initial de son workflow. Si un autre état est demandé, une transition est appliquée juste après la création. Les états disponibles dépendent du workflow du projet et du type de ticket.
+Jira crée le ticket dans l'état initial du workflow. Si un autre état est demandé et qu'une transition est disponible, elle est appliquée après création avec l'accord de l'utilisateur. Les états dépendent du workflow du projet et du type de ticket.

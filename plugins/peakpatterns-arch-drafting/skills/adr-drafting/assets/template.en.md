@@ -1,18 +1,15 @@
-# **Page title:** ADR [YYYY/MM/DD] - [Product/project name] - [Decision title]
+# [Decision title]
 
-*English Markdown equivalent of the Confluence page template `ADR`. Use only when the official Confluence template is unavailable. The Confluence template takes precedence if they differ.*
+*Generic Markdown fallback. Use with the user's agreement if the selected Confluence template is unavailable. Adapt metadata and sections to the organization's decision process.*
 
-*If the `adr` label is missing in Confluence, add it to index the ADR on the central page.*
-
-| Date | Status | Decision-making instance | Scope | Impacted products and services |
-| --- | --- | --- | --- | --- |
-| [YYYY/MM/DD] | Proposée | [To be completed] | [To be completed] | [Complete if scope is multi-product] |
-
-*Allowed status values: Proposée, Acceptée, Rejetée, Remplacée (Confluence `status` macro). Preserve these official values.*
+| Metadata (if applicable) | Value |
+| --- | --- |
+| Date | [Complete if required] |
+| Status | [Value defined by the decision process, if applicable] |
 
 # **Decision**
 
-[To be completed by the architect]
+[To be completed by the decision-maker once decided]
 
 # **Context**
 
@@ -45,9 +42,9 @@
 
 # **Technical debt**
 
-| Debt introduced by the decision | Jira ticket for tracking |
+| Debt introduced by the decision (if applicable) | Tracking reference (if applicable) |
 | --- | --- |
-| [Description, if debt is identified] | [Jira ticket, if one exists] |
+| [Description] | [Reference] |
 
 # **References**
 
