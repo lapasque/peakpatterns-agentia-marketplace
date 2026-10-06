@@ -8,6 +8,14 @@ Skills support French and English where localized templates are provided. A skil
 
 Les skills prennent en charge le français et l'anglais lorsqu'un gabarit localisé est disponible. Ils utilisent la langue explicitement demandée, ou à défaut celle de la demande. Les noms de champs, statuts et valeurs officiels Jira/Confluence restent inchangés.
 
+## Configure the ADR skill
+
+After installing the architecture plugin, ask the agent to **configure ADR** once. The skill will collect the preferred Confluence instance and template, plus any reference sources to reuse. It stores the confirmed profile outside the repository at `~/.peakpatterns/adr-drafting.yaml` (Windows: `%USERPROFILE%/.peakpatterns/adr-drafting.yaml`). See the [example profile](plugins/peakpatterns-arch-drafting/skills/adr-drafting/assets/adr-config.example.yaml).
+
+Reference sources can be local file paths or MCP resources/locators. MCP servers and authentication must already be configured in the agent client; the profile stores no credentials. The agent may need filesystem access to create the profile. If it cannot write there, it will provide the YAML for the user to place at the documented path.
+
+The profile is private to the user's environment and is not part of the plugin. To change the saved template or references, ask the agent to configure ADR again. Requests that specify a different template or reference apply only to that request. Some cloud-agent contexts cannot read a user's home directory, so the profile may need to be configured separately for those clients.
+
 ## Catalogue
 
 | Plugin | Skill | Usage |
@@ -41,6 +49,7 @@ plugins/
         SKILL.md
         assets/template.md
         assets/template.en.md
+        assets/adr-config.example.yaml
       create-jira-multiprojects/
         SKILL.md
         assets/

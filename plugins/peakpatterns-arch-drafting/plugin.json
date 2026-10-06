@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "peakpatterns-arch-drafting",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Architecture decision records and multi-project Jira issues / Décisions d'architecture et fiches Jira multi-projets",
   "author": {
     "name": "lapasque"

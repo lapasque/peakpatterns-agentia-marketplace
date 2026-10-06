@@ -1,0 +1,25 @@
+version: 1
+
+confluence:
+  server: "" # MCP server alias configured in the agent client
+  instance: "" # Instance URL or a stable, non-secret alias
+  template_name: "" # Exact template name in this Confluence instance
+  template_gallery_url: "" # Optional Atlassian gallery URL used to identify the template
+
+references: []
+
+# Local reference example:
+# references:
+#   - name: "Architecture standards"
+#     source: local
+#     path: "/absolute/path/to/architecture-standards.md"
+#     required: false
+
+# MCP reference example (use either resource_uri or locator):
+# references:
+#   - name: "Architecture reference"
+#     source: mcp
+#     server: "confluence"
+#     resource_uri: ""
+#     locator: ""
+#     required: false
