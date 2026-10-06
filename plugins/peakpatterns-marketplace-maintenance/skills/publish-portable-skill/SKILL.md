@@ -1,23 +1,23 @@
 ---
 name: publish-portable-skill
-description: 'Creer, adapter et publier un skill Agent Skills dans un plugin portable Agent Plugins 1.0. Utiliser pour ajouter un skill au marketplace, transformer un SKILL.md existant en plugin, verifier un manifeste et preparer une publication multi-clients.'
+description: 'Create, adapt, and publish an Agent Skills skill in a portable Agent Plugins 1.0 plugin. Use to add a skill to the marketplace, turn an existing SKILL.md into a plugin, check a manifest, and prepare a multi-client release.'
 ---
 
-# Publier un skill portable
+# Publish a portable skill
 
-## Quand l'utiliser
+## When to use
 
-Lorsqu'un utilisateur demande de creer ou d'ajouter un skill au registre, ou de rendre un skill existant installable depuis le marketplace.
+When a user asks to create or add a skill to the registry, or to make an existing skill installable from the marketplace.
 
 ## Procedure
 
-1. Clarifier le resultat attendu, le public cible et si la source est partageable. Si le contenu vient d'un profil personnel ou d'un depot prive, confirmer explicitement la publication avant de le copier dans un depot public.
-2. Identifier un plugin existant pour un sujet proche ; sinon creer `plugins/<plugin>/plugin.json` avec le `$schema` canonique `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`, un `name` valide et une version semantique. Garder une seule responsabilite coherente par plugin.
-3. Placer chaque skill dans `plugins/<plugin>/skills/<skill>/SKILL.md`. Le champ `name` du frontmatter doit etre identique au dossier ; la `description` doit indiquer le resultat et les situations ou activer le skill. Decrire les etapes, les bifurcations et les controles de fin. Mettre les longs exemples dans `references/` et les modeles dans `assets/`.
-4. Si l'objectif comprend Claude Code, maintenir `plugins/<plugin>/.claude-plugin/plugin.json` avec le meme nom et la meme version. Enregistrer le plugin dans `.claude-plugin/marketplace.json` avec `source: ./plugins/<plugin>`. Ne pas ajouter de champs client au niveau racine du manifeste Agent Plugins ; reserver les extensions specifiques a un namespace.
-5. Verifier le JSON, les chemins, l'unicite des noms et le frontmatter. Tester le workflow du skill sur un exemple representatif ; verifier qu'il ne depend pas de chemins personnels, de secrets, de fichiers hors plugin ou d'outils non documentes.
-6. Mettre a jour la ligne du catalogue dans `README.md`, augmenter la version du plugin et celle de son entree marketplace lors des mises a jour, puis faire relire le contenu avant publication.
+1. Clarify the expected outcome, the target audience, and whether the source can be shared. If the content comes from a personal profile or a private repository, explicitly confirm publication before copying it into a public repository.
+2. Find an existing plugin for a related topic; otherwise create `plugins/<plugin>/plugin.json` with the canonical `$schema` `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`, a valid `name`, and a semantic version. Keep a single coherent responsibility per plugin.
+3. Place each skill in `plugins/<plugin>/skills/<skill>/SKILL.md`. The frontmatter `name` must match the folder name; the `description` must state the outcome and when to activate the skill. Describe the steps, branching points, and completion checks. Put long examples in `references/` and templates in `assets/`.
+4. If Claude Code is a target, maintain `plugins/<plugin>/.claude-plugin/plugin.json` with the same name and version. Register the plugin in `.claude-plugin/marketplace.json` with `source: ./plugins/<plugin>`. Do not add client-specific fields at the root of the Agent Plugins manifest; keep client-specific extensions under a namespace.
+5. Validate the JSON, paths, name uniqueness, and frontmatter. Test the skill workflow on a representative example; check that it does not depend on personal paths, secrets, files outside the plugin, or undocumented tools.
+6. Update the catalog row in `README.md`, bump the plugin version and its marketplace entry version on updates, then have the content reviewed before publication.
 
-## Critere de fin
+## Completion criteria
 
-Le plugin est trouvable dans le catalogue, son `plugin.json` cible Agent Plugins 1.0, chaque skill est decouvert sous `skills/`, et le meme skill fonctionne sans instruction propre a un client dans Copilot et dans Claude Code. Si un client n'accepte pas le format, signaler la limite et tester son installation native separement.
+The plugin is listed in the catalog, its `plugin.json` targets Agent Plugins 1.0, each skill is discovered under `skills/`, and the same skill works without client-specific instructions in both Copilot and Claude Code. If a client does not accept the format, report the limitation and test its native installation separately.
