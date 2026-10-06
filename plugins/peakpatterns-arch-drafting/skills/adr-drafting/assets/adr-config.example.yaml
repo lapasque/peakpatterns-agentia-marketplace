@@ -15,6 +15,14 @@ references: []
 #     path: "/absolute/path/to/architecture-standards.md"
 #     required: false
 
+# Local directory reference example (first-level files only, read at drafting time):
+# references:
+#   - name: "Architecture guidelines"
+#     source: local
+#     directory: "/absolute/path/to/guidelines"
+#     include: [".md", ".txt"] # Optional extension filter
+#     required: false
+
 # MCP reference example (use either resource_uri or locator):
 # references:
 #   - name: "Architecture reference"
