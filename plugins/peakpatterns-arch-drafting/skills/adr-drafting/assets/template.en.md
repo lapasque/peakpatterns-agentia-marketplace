@@ -10,31 +10,31 @@
 
 *Date: same as in the title. Possible statuses: Proposed, Accepted, Rejected, Superseded.*
 
-# **Decision**
+# 🎯 **Decision**
 
 [To be completed by the decision-maker once decided]
 
-# **Context**
+# 🧭 **Context**
 
 [Known facts, frameworks, constraints, and projections]
 
-## Option I - [Name]
+## 🔹 Option I - [Name]
 
 [Link to a more detailed option document, or a detailed description of the option, including architecture diagrams]
 
-## Option II - [Name]
+## 🔹 Option II - [Name]
 
 [Link to a more detailed option document, or a detailed description of the option, including architecture diagrams]
 
-## Option III - [Name]
+## 🔹 Option III - [Name]
 
 [Link to a more detailed option document, or a detailed description of the option, including architecture diagrams]
 
-# **Problem statement**
+# ❓ **Problem statement**
 
 [Question the decision must answer]
 
-# **Options considered**
+# ⚖️ **Options considered**
 
 |  | **Option I - [Name]** | **Option II - [Name]** | **Option III - [Name]** |
 | --- | --- | --- | --- |
@@ -46,25 +46,25 @@
 | Risks | [Risks] | [Risks] | [Risks] |
 | Estimated effort and costs | [Effort and costs, if known] | [Effort and costs, if known] | [Effort and costs, if known] |
 
-# **Recommendations**
+# 💡 **Recommendations**
 
 [Reasoned recommendations, distinct from the architect's decision]
 
-> **Decision rationale**
+> 📝 **Decision rationale**
 >
 > [To be completed after the decision]
 
-# **Consequences**
+# 🔮 **Consequences**
 
 [Known or expected consequences; qualify forecasts as such]
 
-# **Technical debt**
+# ⛓️ **Technical debt**
 
 | Debt introduced by the decision (if applicable) | Tracking reference (if applicable) |
 | --- | --- |
 | [Description] | [Reference] |
 
-# **References**
+# 📚 **References**
 
 | Reference | Document link |
 | --- | --- |

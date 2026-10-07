@@ -10,31 +10,31 @@
 
 *Date : identique à celle du titre. Statuts possibles : Proposée, Acceptée, Rejetée, Remplacée.*
 
-# **Décision**
+# 🎯 **Décision**
 
 [À compléter par le décideur, lorsque la décision est prise]
 
-# **Contexte**
+# 🧭 **Contexte**
 
 [Éléments, cadres, contraintes et projections connus]
 
-## Piste I - [Nom]
+## 🔹 Piste I - [Nom]
 
 [Lien vers un dossier de choix plus détaillé, ou description détaillée de la piste, avec notamment des schémas d'architecture]
 
-## Piste II - [Nom]
+## 🔹 Piste II - [Nom]
 
 [Lien vers un dossier de choix plus détaillé, ou description détaillée de la piste, avec notamment des schémas d'architecture]
 
-## Piste III - [Nom]
+## 🔹 Piste III - [Nom]
 
 [Lien vers un dossier de choix plus détaillé, ou description détaillée de la piste, avec notamment des schémas d'architecture]
 
-# **Problématique**
+# ❓ **Problématique**
 
 [Question à laquelle la décision doit répondre]
 
-# **Pistes envisageables**
+# ⚖️ **Pistes envisageables**
 
 |  | **Piste I - [Nom]** | **Piste II - [Nom]** | **Piste III - [Nom]** |
 | --- | --- | --- | --- |
@@ -46,25 +46,25 @@
 | Risques | [Risques] | [Risques] | [Risques] |
 | Efforts et coûts estimés | [Efforts et coûts, si connus] | [Efforts et coûts, si connus] | [Efforts et coûts, si connus] |
 
-# **Préconisations**
+# 💡 **Préconisations**
 
 [Recommandations argumentées, distinctes de la décision de l'architecte]
 
-> **Justification de la décision**
+> 📝 **Justification de la décision**
 >
 > [À compléter après décision]
 
-# **Conséquences**
+# 🔮 **Conséquences**
 
 [Conséquences connues ou prévisionnelles, à qualifier]
 
-# **Dettes**
+# ⛓️ **Dettes**
 
 | Dette induite par la décision (si applicable) | Référence de suivi (si applicable) |
 | --- | --- |
 | [Description] | [Référence] |
 
-# **Références**
+# 📚 **Références**
 
 | Référence | Lien du document |
 | --- | --- |
