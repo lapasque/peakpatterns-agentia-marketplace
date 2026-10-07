@@ -16,7 +16,7 @@ When a user asks to create or add a skill to the registry, or to make an existin
 3. Place each skill in `plugins/<plugin>/skills/<skill>/SKILL.md`. The frontmatter `name` must match the folder name; the `description` must state the outcome and when to activate the skill. Describe the steps, branching points, and completion checks. Put long examples in `references/` and templates in `assets/`.
 4. If Claude Code is a target, maintain `plugins/<plugin>/.claude-plugin/plugin.json` with the same name and version. Register the plugin in `.claude-plugin/marketplace.json` with `source: ./plugins/<plugin>`. Do not add client-specific fields at the root of the Agent Plugins manifest; keep client-specific extensions under a namespace.
 5. Validate the JSON, paths, name uniqueness, and frontmatter. Test the skill workflow on a representative example; check that it does not depend on personal paths, secrets, files outside the plugin, or undocumented tools.
-6. Update the catalog row in `README.md`, bump the plugin version and its marketplace entry version on updates, then have the content reviewed before publication.
+6. Update the catalog row in `README.md`. Bump the plugin version only when the user asks; then keep `plugin.json`, `.claude-plugin/plugin.json`, and the marketplace entry consistent. Have the content reviewed before publication.
 
 ## Completion criteria
 
