@@ -1,28 +1,41 @@
 # PeakPatterns AgentIA Marketplace
 
-Marketplace de plugins IA pour les equipes techniques. Chaque plugin publie ici suit [Agent Plugins 1.0](https://agent-plugins.org/specification) : un `plugin.json` a sa racine, des skills dans `skills/<nom>/SKILL.md` et, si necessaire, un `mcp.json`. Le catalogue `.claude-plugin/marketplace.json` sert a la distribution ; il ne fait pas partie de la specification portable.
+Marketplace of AI plugins for engineering teams / Marketplace de plugins IA pour les equipes techniques. Each plugin follows [Agent Plugins 1.0](https://agent-plugins.org/specification): a root `plugin.json`, skills under `skills/<name>/SKILL.md`, and an optional `mcp.json`. The `.claude-plugin/marketplace.json` catalog handles distribution and is not part of the portable specification.
+
+## Languages / Langues
+
+Skills support French and English where localized templates are provided. A skill uses the language explicitly requested by the user, or otherwise the language of the request. Official Jira and Confluence field names, statuses, and option values remain unchanged. The skill instructions may be in English while preserving French-specific business terminology.
+
+Les skills prennent en charge le français et l'anglais lorsqu'un gabarit localisé est disponible. Ils utilisent la langue explicitement demandée, ou à défaut celle de la demande. Les noms de champs, statuts et valeurs officiels Jira/Confluence restent inchangés.
+
+## Configure the ADR skill
+
+After installing the architecture plugin, ask the agent to **configure ADR** once. The skill will collect the preferred Confluence instance and template, plus any reference sources to reuse. It stores the confirmed profile outside the repository at `~/.peakpatterns/adr-drafting.yaml` (Windows: `%USERPROFILE%/.peakpatterns/adr-drafting.yaml`). See the [example profile](plugins/peakpatterns-arch-drafting/skills/adr-drafting/assets/adr-config.example.yaml).
+
+Reference sources can be local file paths or MCP resources/locators. MCP servers and authentication must already be configured in the agent client; the profile stores no credentials. The agent may need filesystem access to create the profile. If it cannot write there, it will provide the YAML for the user to place at the documented path.
+
+The profile is private to the user's environment and is not part of the plugin. To change the saved template or references, ask the agent to configure ADR again. Requests that specify a different template or reference apply only to that request. Some cloud-agent contexts cannot read a user's home directory, so the profile may need to be configured separately for those clients.
 
 ## Catalogue
 
 | Plugin | Skill | Usage |
 | --- | --- | --- |
-| [marketplace-maintenance](plugins/marketplace-maintenance/) | [publish-portable-skill](plugins/marketplace-maintenance/skills/publish-portable-skill/SKILL.md) | Concevoir, verifier et publier un nouveau skill portable dans ce registre. |
-| [peakpatterns-arch-drafting](plugins/peakpatterns-arch-drafting/) | [adr-drafting](plugins/peakpatterns-arch-drafting/skills/adr-drafting/SKILL.md), [create_jira_multiprojects](plugins/peakpatterns-arch-drafting/skills/create_jira_multiprojects/SKILL.md) | Rediger des ADR U TECH et des fiches Jira multi-projets. |
+| [peakpatterns-marketplace-maintenance](plugins/peakpatterns-marketplace-maintenance/) | [publish-portable-skill](plugins/peakpatterns-marketplace-maintenance/skills/publish-portable-skill/SKILL.md) | Concevoir, verifier et publier un nouveau skill portable dans ce registre. |
+| [peakpatterns-arch-drafting](plugins/peakpatterns-arch-drafting/) | [adr-drafting](plugins/peakpatterns-arch-drafting/skills/adr-drafting/SKILL.md), [create-jira-multiprojects](plugins/peakpatterns-arch-drafting/skills/create-jira-multiprojects/SKILL.md) | Draft architecture decision records and multi-project Jira issues / Rediger des décisions d'architecture et des fiches Jira multi-projets. |
 
-## Installer
+- **VS Code / GitHub Copilot**: add `lapasque/peakpatterns-agentia-marketplace` to the `chat.plugins.marketplaces` setting, then search for `@agentPlugins` in the Extensions view and install the desired plugin. Enable `chat.plugins.enabled` if needed. Access to the private repository requires GitHub authentication.
+- **GitHub Copilot CLI**: run `copilot plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, then `copilot plugin install peakpatterns-arch-drafting@peakpatterns-agentia-marketplace`.
+- **Claude Code**: run `/plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, then `/plugin install peakpatterns-arch-drafting@peakpatterns-agentia-marketplace`. The Claude catalog and plugin manifest are separate from the Agent Plugins 1.0 manifest.
+- **Copilot cloud agent**: repository skills are discovered from `.github/skills/`, `.claude/skills/`, or `.agents/skills/`. Marketplace plugin installation and cloud-agent skill discovery are separate; copy a skill to a supported location if the plugin is not installed for that experience.
 
-- **VS Code / GitHub Copilot** : ajouter `lapasque/peakpatterns-agentia-marketplace` au parametre `chat.plugins.marketplaces`, puis chercher `@agentPlugins` dans la vue Extensions et installer le plugin souhaite. Activer `chat.plugins.enabled` si besoin. L'acces au depot prive necessite une authentification GitHub.
-- **GitHub Copilot CLI** : `copilot plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, puis `copilot plugin install peakpatterns-arch-drafting@peakpatterns-agentia-marketplace`.
-- **Claude Code** : `/plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, puis `/plugin install peakpatterns-arch-drafting@peakpatterns-agentia-marketplace`. Le catalogue et le manifeste Claude du plugin sont distincts du manifeste Agent Plugins 1.0.
-
-Les fonctions portables sont les skills et les serveurs MCP. L'installation et la decouverte des marketplaces dependent du client ; ne supposez pas que les autres composants d'un client sont portables.
+The portable components are skills and MCP servers. Marketplace installation and discovery depend on the client; do not assume that other client components are portable.
 
 ## Structure
 
 ```text
 .claude-plugin/marketplace.json
 plugins/
-  marketplace-maintenance/
+  peakpatterns-marketplace-maintenance/
     plugin.json
     .claude-plugin/plugin.json
     skills/
@@ -35,13 +48,17 @@ plugins/
       adr-drafting/
         SKILL.md
         assets/template.md
-        references/patterns-echanges-v3.6.pdf
-      create_jira_multiprojects/
+        assets/template.en.md
+        assets/adr-config.example.yaml
+      create-jira-multiprojects/
         SKILL.md
         assets/
           template_epic.md
+          template_epic.en.md
           template_jira_config.md
+          template_jira_config.en.md
           template_userstory.md
+          template_userstory.en.md
 ```
 
-Pour ajouter un plugin ou un skill, voir [CONTRIBUTING.md](CONTRIBUTING.md). Aucun skill personnel n'est publie sans une verification de ses dependances, secrets et droits de redistribution.
+To add a plugin or skill, see [CONTRIBUTING.md](CONTRIBUTING.md). Before publishing a personal skill, check its dependencies, secrets, and redistribution rights.

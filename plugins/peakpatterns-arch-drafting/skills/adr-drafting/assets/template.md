@@ -1,55 +1,70 @@
-**Nom de la page :** ADR [AAAA/MM/JJ] - [Nom du produit/projet] - [Titre de la décision]
+# ADR AAAA/MM/JJ - [Nom du produit/projet] - [Titre de la décision]
 
-*Équivalent Markdown du modèle de page Confluence `ADR`, à utiliser si ce modèle n'est pas accessible. En cas d'écart, le modèle Confluence fait foi.*
+*Titre : AAAA/MM/JJ = date de prise de décision (ex. ADR 2023/04/12 - Checkout - Choix du broker de messages).*
 
-*Si l'étiquette `adr` est absente dans Confluence, l'ajouter pour tracer les ADR dans la page centrale.*
+*Gabarit Markdown générique de repli. À utiliser avec l'accord de l'utilisateur si le modèle Confluence choisi n'est pas accessible. Adapter les métadonnées et rubriques au processus de décision de l'organisation.*
 
 | Date | Statut | Instance de décision | Portée | Produits et services impactés |
 | --- | --- | --- | --- | --- |
-| [AAAA/MM/JJ] | Proposée | [À compléter] | [À compléter] | [À compléter si portée multi produit] |
+| [AAAA/MM/JJ] | Proposée | [À compléter, mettre le nom des participants à la décision] | [À compléter] | [À compléter si portée multi produit] |
 
-*Statuts possibles : Proposée, Acceptée, Rejetée, Remplacée (macro `status` dans Confluence).*
+*Date : identique à celle du titre. Statuts possibles : Proposée, Acceptée, Rejetée, Remplacée.*
 
-# **Décision**
+# 🎯 **Décision**
 
-[À compléter par l'architecte]
+[À compléter par le décideur, lorsque la décision est prise]
 
-# **Contexte**
+# 🧭 **Contexte**
 
 [Éléments, cadres, contraintes et projections connus]
 
-# **Problématique**
+## 🔹 Piste I - [Nom]
+
+[Lien vers un dossier de choix plus détaillé, ou description détaillée de la piste, avec notamment des schémas d'architecture]
+
+## 🔹 Piste II - [Nom]
+
+[Lien vers un dossier de choix plus détaillé, ou description détaillée de la piste, avec notamment des schémas d'architecture]
+
+## 🔹 Piste III - [Nom]
+
+[Lien vers un dossier de choix plus détaillé, ou description détaillée de la piste, avec notamment des schémas d'architecture]
+
+# ❓ **Problématique**
 
 [Question à laquelle la décision doit répondre]
 
-# **Pistes envisageables**
+# ⚖️ **Pistes envisageables**
 
 |  | **Piste I - [Nom]** | **Piste II - [Nom]** | **Piste III - [Nom]** |
 | --- | --- | --- | --- |
 | Description | [Description] | [Description] | [Description] |
-| Avantages inconvénients | :plus: [Avantage]<br>:minus: [Inconvénient] | :plus: [Avantage]<br>:minus: [Inconvénient] | :plus: [Avantage]<br>:minus: [Inconvénient] |
+| **Avantages inconvénients par driver** |  |  |  |
+| ↳ [Driver 1] | ➕ [Avantage]<br>➖ [Inconvénient] | ➕ [Avantage]<br>➖ [Inconvénient] | ➕ [Avantage]<br>➖ [Inconvénient] |
+| ↳ [Driver 2] | ➕ [Avantage]<br>➖ [Inconvénient] | ➕ [Avantage]<br>➖ [Inconvénient] | ➕ [Avantage]<br>➖ [Inconvénient] |
+| ↳ [Driver 3] | ➕ [Avantage]<br>➖ [Inconvénient] | ➕ [Avantage]<br>➖ [Inconvénient] | ➕ [Avantage]<br>➖ [Inconvénient] |
 | Risques | [Risques] | [Risques] | [Risques] |
 | Efforts et coûts estimés | [Efforts et coûts, si connus] | [Efforts et coûts, si connus] | [Efforts et coûts, si connus] |
 
-# **Préconisations**
+# 💡 **Préconisations**
 
 [Recommandations argumentées, distinctes de la décision de l'architecte]
 
-> ℹ️ **Justification de la décision**
+> 📝 **Justification de la décision**
 >
 > [À compléter après décision]
 
-# **Conséquences**
+# 🔮 **Conséquences**
 
 [Conséquences connues ou prévisionnelles, à qualifier]
 
-# **Dettes**
+# ⛓️ **Dettes**
 
-| Dette induite par la décision | N° Ticket JIRA pour suivi |
+| Dette induite par la décision (si applicable) | Référence de suivi (si applicable) |
 | --- | --- |
-| [Description, si une dette est identifiée] | [Ticket Jira, s'il existe] |
+| [Description] | [Référence] |
 
-# **Références**
+# 📚 **Références**
 
 | Référence | Lien du document |
 | --- | --- |
