@@ -47,14 +47,14 @@ The local [French Markdown template](./assets/template.md) and [English Markdown
 
 ## Intake and drafting
 
-1. Gather the provided facts: product/project, title, date of the initial decision, context, problem, constraints, options, and comparison criteria. Review attached or explicitly referenced material when accessible. Do not assume you have read content you have not inspected.
+1. Gather the provided facts: product/project, title, date of the initial decision, context, problem, constraints, options, and comparison criteria (decision drivers). Review attached or explicitly referenced material when accessible. Do not assume you have read content you have not inspected.
 2. If the product/project, problem, or options are missing to the point that a useful ADR cannot be drafted, ask for clarification. For other missing information, use `[To be completed]` rather than inventing details.
 3. Complete one ADR using the selected template's structure, or the agreed local fallback matching the requested language. Adjust repeated option columns to the actual alternatives when the template allows it; do not invent options. Keep required sections even when content is still missing. When using a local fallback, add one Context subsection per option containing either a link to a provided detailed option document or a detailed description, including architecture diagrams when the user supplies them; never invent links or diagrams.
-4. Compare each option by advantages, disadvantages, risks, effort, and cost.Separate multiple items in a cell with `<br>`. In Confluence storage format, use the corresponding emoticon tags and let Confluence generate `ac:local-id`:
+4. Compare each option by advantages, disadvantages, risks, effort, and cost. Break advantages and disadvantages down by decision driver: one sub-row per driver provided or confirmed by the user, with each option's advantages and disadvantages for that driver; never invent drivers, and use `[To be completed]` when none are known. Separate multiple items in a cell with `<br>`. In Confluence storage format, use the corresponding emoticon tags and let Confluence generate `ac:local-id`:
    - Advantage: `<ac:emoticon ac:name="plus" ac:emoji-shortname=":plus:" ac:emoji-id="atlassian-plus" ac:emoji-fallback=":plus:"/>`
    - Disadvantage: `<ac:emoticon ac:name="minus" ac:emoji-shortname=":minus:" ac:emoji-id="atlassian-minus" ac:emoji-fallback=":minus:"/>`
 
-   In Markdown, keep the `:plus:` and `:minus:` shortcodes. Do not present an unprovided estimate as fact.
+   In Markdown, prefix advantages with ➕ and disadvantages with ➖. Do not present an unprovided estimate as fact.
 5. Present recommendations as reasoned analysis, separate from the decision. Always leave **Décision** as `[To be completed by the architect]`; do not imply approval. Until the architect has decided, do not write a retrospective rationale: use `[To be completed after the decision]` in the Info callout. Forecast consequences and technical debt may be described as forecasts, not facts.
 6. Verify facts, links, and consistency before delivery: represent each option faithfully, do not invent unknown fields, and ensure cited external sources are identifiable. Return only the ADR in Markdown unless the user explicitly requests a file, publication, or separate analysis.
 7. After drafting, offer Confluence publication if the user has not already addressed it. Never publish without explicit approval and the confirmed destination space and parent page; follow the procedure below.
