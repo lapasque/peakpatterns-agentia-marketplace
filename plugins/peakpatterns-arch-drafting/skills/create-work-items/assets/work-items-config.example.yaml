@@ -1,0 +1,13 @@
+version: 1
+
+templates:
+  directory: "C:/Users/your-name/Documents/work-item-templates"
+
+# Required French files in the directory:
+#   template_epic.md
+#   template_initiative.md
+#   template_userstory.md
+# Optional English files:
+#   template_epic.en.md
+#   template_initiative.en.md
+#   template_userstory.en.md

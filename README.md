@@ -16,6 +16,12 @@ Reference sources can be local file paths or MCP resources/locators. MCP servers
 
 The profile is private to the user's environment and is not part of the plugin. To change the saved template or references, ask the agent to configure ADR again. Requests that specify a different template or reference apply only to that request. Some cloud-agent contexts cannot read a user's home directory, so the profile may need to be configured separately for those clients.
 
+## Configure work-item templates
+
+On first use of `create-work-items`, ask the skill to **configure work-item templates** and provide a directory containing the templates to use. The skill stores the directory path in the private profile `~/.peakpatterns/create-work-items.yaml` (Windows: `%USERPROFILE%/.peakpatterns/create-work-items.yaml`); it does not copy the template contents into the profile. See the [example profile](plugins/peakpatterns-arch-drafting/skills/create-work-items/assets/work-items-config.example.yaml) for the expected path and filenames.
+
+The directory must contain `template_epic.md`, `template_initiative.md`, and `template_userstory.md`. English variants use the corresponding `.en.md` filenames. If the profile, directory, or requested language variant is unavailable, the skill asks whether to use the corresponding bundled template for the current request; it never switches silently. Profile changes require user confirmation; if the client cannot write to the profile path, it provides the YAML for the user to place there.
+
 ## Catalogue
 
 | Plugin | Skill | Usage |
@@ -63,6 +69,7 @@ plugins/
           template_jira_config.en.md
           template_github_config.md
           template_github_config.en.md
+          work-items-config.example.yaml
 ```
 
 To add a plugin or skill, see [CONTRIBUTING.md](CONTRIBUTING.md). Before publishing a personal skill, check its dependencies, secrets, and redistribution rights.

@@ -1,6 +1,6 @@
 ---
 name: create-work-items
-description: "Draft and validate Initiatives, Epics, or User Stories, then create them in Jira projects or GitHub repositories and Projects with explicit user confirmation. Use when drafting work items for Jira or GitHub."
+description: "Configure a user template directory, or draft and validate Initiatives, Epics, or User Stories and create them in Jira or GitHub with explicit confirmation. Use when configuring work-item templates or creating work items."
 argument-hint: "Need to describe, context, and target Jira projects or GitHub repositories/Projects if known"
 ---
 
@@ -10,14 +10,32 @@ argument-hint: "Need to describe, context, and target Jira projects or GitHub re
 
 Write the issue and user-facing summary in the language explicitly requested by the user; otherwise use the language of their request. Select the matching localized templates below. Keep backend field names, workflow values, and option values exactly as returned by the target system; never translate or invent canonical values.
 
+## Persistent template setup
+
+The skill can use a user-managed directory of work-item templates. Store only its path in a private user-level profile, outside the repository and plugin. Do not store template contents, credentials, or tokens in the profile.
+
+The default profile is `~/.peakpatterns/create-work-items.yaml` (on Windows: `%USERPROFILE%/.peakpatterns/create-work-items.yaml`). Do not search other locations. The profile schema is shown in [work-items-config.example.yaml](./assets/work-items-config.example.yaml).
+
+The configured directory contains these first-level files:
+- `template_epic.md`, `template_initiative.md`, and `template_userstory.md` for French.
+- `template_epic.en.md`, `template_initiative.en.md`, and `template_userstory.en.md` for English; these are optional until an English template is requested.
+
+When the user asks to configure or change work-item templates:
+1. Explain the default profile path and ask for the absolute path to the template directory. Installation has no setup hook in this skill, so configuration happens on first launch or when requested.
+2. Validate that the directory can be listed and report which expected files are present. Require the three French template files for a complete setup. Do not copy, rewrite, or modify user templates during setup.
+3. Show the complete proposed YAML profile and ask for confirmation before creating or replacing it. Use a client-supported file-writing tool when available, creating the `.peakpatterns` parent directory if needed. If the client cannot write to the profile path, provide the YAML and ask the user to place it there.
+4. Never request or save credentials.
+
+For a normal drafting request, read only the default profile. A request-specific directory overrides the profile for that request only and does not change saved settings. If the profile is missing or invalid, offer setup; do not silently select a directory. The user may explicitly choose the bundled templates for the current request without saving a profile. If the configured directory is inaccessible or the selected language's file is missing, explain which file is unavailable and ask whether to use that bundled template for this request or pause for the user to fix the directory. A client that cannot access the user's home directory cannot use this profile; explain the limitation instead of searching elsewhere.
+
 The workflow has two distinct phases:
 1. **Drafting** a backend-independent work item.
 2. **Creating** it through one explicitly selected backend, using that backend's settings.
 
-Templates: use the `.en.md` variant for English and the existing `.md` file for French.
-- [Epic template, French](./assets/template_epic.md) / [English](./assets/template_epic.en.md)
-- [User Story template, French](./assets/template_userstory.md) / [English](./assets/template_userstory.en.md)
-- [Initiative template, French](./assets/template_initiative.md) / [English](./assets/template_initiative.en.md)
+For each category, use the matching file from the configured directory when available; otherwise use the bundled template only with the user's explicit choice.
+- [Bundled Epic template, French](./assets/template_epic.md) / [English](./assets/template_epic.en.md)
+- [Bundled User Story template, French](./assets/template_userstory.md) / [English](./assets/template_userstory.en.md)
+- [Bundled Initiative template, French](./assets/template_initiative.md) / [English](./assets/template_initiative.en.md)
 - [Jira settings template, French](./assets/template_jira_config.md) / [English](./assets/template_jira_config.en.md)
 - [GitHub settings template, French](./assets/template_github_config.md) / [English](./assets/template_github_config.en.md)
 
