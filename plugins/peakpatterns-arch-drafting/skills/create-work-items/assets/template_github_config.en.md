@@ -1,0 +1,67 @@
+# ⚙️ GitHub creation settings
+
+> Complete this file after the Initiative, Epic, or User Story draft has been validated.
+> Each target creates an issue in a repository, then adds it to an existing GitHub Projects board.
+> Issue properties and Project fields are distinct.
+> **General settings** are defaults applied to every target.
+> **Targets**: provide the owner/repository and target Project, then any overrides.
+> An absent or blank field inherits the general value; enter `(none)` to omit it for a target.
+
+## 📄 Source work item
+
+* **Validated work-item file**: [path/to/work-item.md]
+* **Requested category**: [Initiative | Epic | User Story]
+* **Issue title**: [xxx]
+* **Requested GitHub type**: [exact type, if configured in the organization; otherwise leave blank]
+
+## 🌐 General settings
+
+### Repository issue properties
+
+| Attribute | Value | Required |
+|---|---|---|
+| Assignees | [exact GitHub logins, if applicable] | No |
+| Labels | [names existing in each repository, if applicable] | No |
+| Milestone | [exact name existing in the repository, if applicable] | No |
+| Parent issue | [URL or owner/repo#number, if applicable] | No |
+
+### GitHub Project fields
+
+| Attribute | Value | Required |
+|---|---|---|
+| Status | [exact Project option, if applicable] | No |
+| Priority | [exact field name and value, if applicable] | No |
+| Other fields | [exact field name and value, if applicable] | No |
+
+## 🗂️ Targets
+
+<!-- One block per target: create the issue in the repository, then add it to the existing Project -->
+### Target 1
+
+| Attribute | Value |
+|---|---|
+| GitHub owner | [organization or user] |
+| Repository | [repository name] |
+| Existing Project | [Project URL or owner/number] |
+| GitHub type | [exact type, override, or (none)] |
+
+### Target 2
+
+| Attribute | Value |
+|---|---|
+| GitHub owner | [organization or user] |
+| Repository | [repository name] |
+| Existing Project | [Project URL or owner/number] |
+| GitHub type | [exact type, override, or (none)] |
+| Labels | [override] |
+| Status | [override, exact Project option] |
+
+## 🎚️ Type and field validation
+
+Issue types are configured at the organization level and may differ between organizations. The skill checks available types and Project field options through the available GitHub integration. Initiative, Epic, and User Story are drafting categories; do not assume an equivalent issue type exists.
+
+Labels, assignees, milestones, and parent issues belong to the repository/issue. Status and custom fields belong to the Project. GitHub does not provide a standard issue due-date or component field.
+
+## 🔐 Access and confirmation
+
+Creating and updating an issue requires write access to the repository. Adding the issue to a Project or updating Project fields requires Project write access. The skill checks access and summarizes effective values before creating anything.

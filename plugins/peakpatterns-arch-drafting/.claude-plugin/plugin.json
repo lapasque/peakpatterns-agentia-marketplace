@@ -1,7 +1,7 @@
 {
   "name": "peakpatterns-arch-drafting",
   "version": "0.6.0",
-  "description": "Architecture decision records and multi-project Jira issues / Décisions d'architecture et fiches Jira multi-projets",
+  "description": "Architecture decision records and multi-project work items for Jira and GitHub / Décisions d'architecture et fiches de travail multi-projets pour Jira et GitHub",
   "author": {
     "name": "lapasque"
   }

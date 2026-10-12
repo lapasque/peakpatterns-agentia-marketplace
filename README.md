@@ -4,9 +4,9 @@ Marketplace of AI plugins for engineering teams / Marketplace de plugins IA pour
 
 ## Languages / Langues
 
-Skills support French and English where localized templates are provided. A skill uses the language explicitly requested by the user, or otherwise the language of the request. Official Jira and Confluence field names, statuses, and option values remain unchanged. The skill instructions may be in English while preserving French-specific business terminology.
+Skills support French and English where localized templates are provided. A skill uses the language explicitly requested by the user, or otherwise the language of the request. Official field names, statuses, and option values returned by each target system remain unchanged. The skill instructions may be in English while preserving French-specific business terminology.
 
-Les skills prennent en charge le français et l'anglais lorsqu'un gabarit localisé est disponible. Ils utilisent la langue explicitement demandée, ou à défaut celle de la demande. Les noms de champs, statuts et valeurs officiels Jira/Confluence restent inchangés.
+Les skills prennent en charge le français et l'anglais lorsqu'un gabarit localisé est disponible. Ils utilisent la langue explicitement demandée, ou à défaut celle de la demande. Les noms de champs, statuts et valeurs officiels des outils restent inchangés.
 
 ## Configure the ADR skill
 
@@ -21,7 +21,7 @@ The profile is private to the user's environment and is not part of the plugin. 
 | Plugin | Skill | Usage |
 | --- | --- | --- |
 | [peakpatterns-marketplace-maintenance](plugins/peakpatterns-marketplace-maintenance/) | [publish-portable-skill](plugins/peakpatterns-marketplace-maintenance/skills/publish-portable-skill/SKILL.md) | Concevoir, verifier et publier un nouveau skill portable dans ce registre. |
-| [peakpatterns-arch-drafting](plugins/peakpatterns-arch-drafting/) | [adr-drafting](plugins/peakpatterns-arch-drafting/skills/adr-drafting/SKILL.md), [create-jira-multiprojects](plugins/peakpatterns-arch-drafting/skills/create-jira-multiprojects/SKILL.md) | Draft architecture decision records and multi-project Jira issues / Rediger des décisions d'architecture et des fiches Jira multi-projets. |
+| [peakpatterns-arch-drafting](plugins/peakpatterns-arch-drafting/) | [adr-drafting](plugins/peakpatterns-arch-drafting/skills/adr-drafting/SKILL.md), [create-work-items](plugins/peakpatterns-arch-drafting/skills/create-work-items/SKILL.md) | Draft architecture decision records and multi-project work items for Jira and GitHub / Rédiger des décisions d'architecture et des fiches multi-projets pour Jira et GitHub. |
 
 - **VS Code / GitHub Copilot**: add `lapasque/peakpatterns-agentia-marketplace` to the `chat.plugins.marketplaces` setting, then search for `@agentPlugins` in the Extensions view and install the desired plugin. Enable `chat.plugins.enabled` if needed. Access to the private repository requires GitHub authentication.
 - **GitHub Copilot CLI**: run `copilot plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, then `copilot plugin install peakpatterns-arch-drafting@peakpatterns-agentia-marketplace`.
@@ -50,15 +50,19 @@ plugins/
         assets/template.md
         assets/template.en.md
         assets/adr-config.example.yaml
-      create-jira-multiprojects/
+      create-work-items/
         SKILL.md
         assets/
           template_epic.md
           template_epic.en.md
-          template_jira_config.md
-          template_jira_config.en.md
+          template_initiative.md
+          template_initiative.en.md
           template_userstory.md
           template_userstory.en.md
+          template_jira_config.md
+          template_jira_config.en.md
+          template_github_config.md
+          template_github_config.en.md
 ```
 
 To add a plugin or skill, see [CONTRIBUTING.md](CONTRIBUTING.md). Before publishing a personal skill, check its dependencies, secrets, and redistribution rights.

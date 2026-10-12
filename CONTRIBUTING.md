@@ -2,7 +2,7 @@
 
 ## Internationalization and Agent Skills conventions
 
-Use one skill per capability, not separate language-specific copies. Write discoverability metadata in English and include important French keywords when relevant. Skills should use the explicitly requested output language, or the request language by default; add localized assets only where the output template needs translation. Keep canonical Jira/Confluence field names and values unchanged.
+Use one skill per capability, not separate language-specific copies. Write discoverability metadata in English and include important French keywords when relevant. Skills should use the explicitly requested output language, or the request language by default; add localized assets only where the output template needs translation. Keep canonical field names and values from each target system unchanged.
 
 The `name` frontmatter value must match its skill directory and use lowercase ASCII letters, numbers, and hyphens only. Keep optional client-specific fields to those supported by the target clients. A portable skill does not guarantee that its MCP servers or tools are available in every host.
 
