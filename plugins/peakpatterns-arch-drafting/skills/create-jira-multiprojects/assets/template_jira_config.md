@@ -1,6 +1,6 @@
 # ⚙️ Paramètres de création Jira
 
-> Remplir ce fichier après validation de la fiche (Epic ou User Story).
+> Remplir ce fichier après validation de la fiche (Initiative, Epic ou User Story).
 > La même fiche est créée dans chaque projet listé.
 > **Configuration générale** : valeurs par défaut appliquées à tous les projets.
 > **Projets** : n'indiquer que le code projet et les valeurs à **surcharger** ; un champ absent ou vide reprend la valeur générale.
@@ -9,7 +9,7 @@
 ## 📄 Fiche source
 
 * **Fichier de la fiche validée** : [chemin/vers/fiche.md]
-* **Type de ticket** : [Epic | Story]
+* **Type de ticket demandé** : [Initiative | Epic | Story ; le nom exact Jira est vérifié par projet]
 * **Résumé (titre du ticket)** : [xxx]
 
 ## 🌐 Configuration générale
@@ -32,14 +32,14 @@
 | Attribut | Valeur |
 |---|---|
 | Code projet | [clé du projet cible] |
-| Epic parente (Story uniquement) | [clé d'Epic existante, si applicable] |
+| Ticket parent (si applicable et pris en charge par la hiérarchie Jira du projet) | [clé du ticket parent] |
 
 ### Projet 2
 
 | Attribut | Valeur |
 |---|---|
 | Code projet | [clé du projet cible] |
-| Epic parente (Story uniquement) | [xxx] |
+| Ticket parent (si applicable et pris en charge par la hiérarchie Jira du projet) | [clé du ticket parent] |
 | Priorité | [surcharge, valeur exacte disponible dans Jira] |
 | Composant(s) | [surcharge] |
 

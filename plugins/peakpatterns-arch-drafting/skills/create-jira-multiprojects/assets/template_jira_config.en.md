@@ -1,6 +1,6 @@
 # ⚙️ Jira creation settings
 
-> Complete this file after the Epic or User Story has been validated.
+> Complete this file after the Initiative, Epic, or User Story has been validated.
 > The same issue will be created in every project listed below.
 > **General settings** are defaults applied to every project.
 > **Projects**: provide the project key and only the overrides; an absent or blank field inherits the general value.
@@ -9,7 +9,7 @@
 ## 📄 Source issue
 
 * **Validated issue file**: [path/to/issue.md]
-* **Issue type**: [Epic | Story]
+* **Requested issue type**: [Initiative | Epic | Story; exact Jira name verified per project]
 * **Summary (issue title)**: [xxx]
 
 ## 🌐 General settings
@@ -32,14 +32,14 @@
 | Attribute | Value |
 |---|---|
 | Project key | [target project key] |
-| Parent Epic (Story only) | [key of an existing Epic, if applicable] |
+| Parent issue (if applicable and supported by the project's Jira hierarchy) | [parent issue key] |
 
 ### Project 2
 
 | Attribute | Value |
 |---|---|
 | Project key | [target project key] |
-| Parent Epic (Story only) | [xxx] |
+| Parent issue (if applicable and supported by the project's Jira hierarchy) | [parent issue key] |
 | Priority | [override, exact value available in Jira] |
 | Component(s) | [override] |
 

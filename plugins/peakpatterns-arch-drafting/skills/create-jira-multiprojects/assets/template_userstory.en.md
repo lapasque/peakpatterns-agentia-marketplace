@@ -26,6 +26,7 @@
 * *Backend*:
 * *Frontend*:
 * *Database*:
+*   *Cloud name project* : 
 
 ---
 
@@ -39,4 +40,6 @@
 
 ## ℹ️ Additional information
 
+* *Roles involved*: [List the roles responsible for the tasks: DevOps Engineer, Developer, Business Analyst, Tester, Product Owner]
+* *Target environments*: [For DevOps tasks, specify the relevant environment(s): Integration (INT), Acceptance testing (UAT), Pre-production (PPROD), Production (PROD)]
 * ...
