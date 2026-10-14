@@ -1,6 +1,6 @@
 # ⚙️ Paramètres de création GitHub
 
-> Compléter ce fichier après validation de la fiche (Initiative, Epic ou User Story).
+> Compléter ce fichier après validation de la fiche (Portfolio, Macro-feature ou User requirement).
 > Chaque cible crée une issue dans un dépôt puis l'ajoute à un GitHub Projects existant.
 > Les champs d'une issue et les champs du Project sont distincts.
 > **Configuration générale** : valeurs par défaut appliquées à toutes les cibles.
@@ -10,9 +10,10 @@
 ## 📄 Fiche source
 
 * **Fichier de la fiche validée** : [chemin/vers/fiche.md]
-* **Catégorie demandée** : [Initiative | Epic | User Story]
+* **Niveau générique demandé** : [Portfolio | Macro-feature | User requirement | Defect]
 * **Titre de l'issue** : [xxx]
 * **Type GitHub souhaité** : [type exact, si configuré dans l'organisation ; sinon laisser vide]
+* **Regroupement Portfolio** : [jalon du dépôt ou vue existante du Project ; sans type GitHub direct]
 
 ## 🌐 Configuration générale
 
@@ -43,7 +44,9 @@
 | Propriétaire GitHub | [organisation ou utilisateur] |
 | Dépôt | [nom du dépôt] |
 | Project existant | [URL ou propriétaire/numéro du Project] |
+| Regroupement Portfolio | [jalon existant du dépôt ou vue existante du Project] |
 | Type GitHub | [type exact, surcharge ou (aucun)] |
+| Issue parente / rôle parent-enfant | [URL ou owner/repo#numéro ; à préciser pour Feature parent ou enfant] |
 
 ### Cible 2
 
@@ -58,7 +61,18 @@
 
 ## 🎚️ Vérification des types et champs
 
-Les types d'issue sont définis au niveau de l'organisation et peuvent différer d'une organisation à l'autre. Le skill vérifie les types disponibles et les options des champs du Project avec l'intégration GitHub accessible. Initiative, Epic et User Story restent des catégories de rédaction : ne pas supposer qu'un type équivalent existe.
+| Jira | GitHub | Utilisation dans GitHub Projects |
+|---|---|---|
+| Initiative | Aucun type direct | Jalon existant du dépôt ou vue existante d'un Project dont les filtres incluent l'issue ; aucun ne crée de hiérarchie Initiative. |
+| Epic | Feature | Issue parente de plusieurs sous-issues. |
+| User Story | Feature | Issue Feature enfant de son parent, si applicable. |
+| Task | Task | Tâche technique, maintenance ou refactorisation. |
+| Bug | Bug | Anomalie à corriger. |
+| Sub-task | Task | Sous-issue imbriquée sous une Feature ou une Task. |
+
+Les types GitHub sont définis au niveau de l'organisation et peuvent être modifiés ou désactivés. Le skill vérifie les types disponibles avec l'intégration GitHub accessible. La relation parent/sous-issue est distincte du type et n'est pas imposée par GitHub.
+
+Une vue de Project est un regroupement/filtre, pas une propriété assignée à l'issue. Utiliser uniquement un jalon ou une vue existants, sauf si l'intégration sait les créer ou les modifier et que l'utilisateur l'a confirmé.
 
 Les étiquettes, assigné(e)s, milestones et issues parentes relèvent du dépôt/de l'issue. Le statut et les champs personnalisés relèvent du Project. GitHub ne fournit pas de champ standard de date d'échéance ou de composant d'issue.
 

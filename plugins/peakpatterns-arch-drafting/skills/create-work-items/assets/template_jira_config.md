@@ -1,6 +1,6 @@
 # ⚙️ Paramètres de création Jira
 
-> Remplir ce fichier après validation de la fiche (Initiative, Epic ou User Story).
+> Remplir ce fichier après validation de la fiche (Portfolio, Macro-feature ou User requirement).
 > La même fiche est créée dans chaque projet listé.
 > **Configuration générale** : valeurs par défaut appliquées à tous les projets.
 > **Projets** : n'indiquer que le code projet et les valeurs à **surcharger** ; un champ absent ou vide reprend la valeur générale.
@@ -9,7 +9,8 @@
 ## 📄 Fiche source
 
 * **Fichier de la fiche validée** : [chemin/vers/fiche.md]
-* **Type de ticket demandé** : [Initiative | Epic | Story ; le nom exact Jira est vérifié par projet]
+* **Niveau générique demandé** : [Portfolio | Macro-feature | User requirement | Defect]
+* **Type de ticket Jira correspondant** : [Initiative | Epic | Story | Bug ; le nom exact est vérifié par projet]
 * **Résumé (titre du ticket)** : [xxx]
 
 ## 🌐 Configuration générale

@@ -1,6 +1,6 @@
 # ⚙️ Jira creation settings
 
-> Complete this file after the Initiative, Epic, or User Story has been validated.
+> Complete this file after the Portfolio, Macro-feature, or User requirement has been validated.
 > The same issue will be created in every project listed below.
 > **General settings** are defaults applied to every project.
 > **Projects**: provide the project key and only the overrides; an absent or blank field inherits the general value.
@@ -9,7 +9,8 @@
 ## 📄 Source issue
 
 * **Validated issue file**: [path/to/issue.md]
-* **Requested issue type**: [Initiative | Epic | Story; exact Jira name verified per project]
+* **Requested generic level**: [Portfolio | Macro-feature | User requirement | Defect]
+* **Mapped Jira issue type**: [Initiative | Epic | Story | Bug; exact Jira name verified per project]
 * **Summary (issue title)**: [xxx]
 
 ## 🌐 General settings
