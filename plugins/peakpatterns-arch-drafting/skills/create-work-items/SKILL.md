@@ -38,12 +38,12 @@ The workflow has two distinct phases:
 2. **Creating** it through one explicitly selected backend, using that backend's settings.
 
 For each category, use the matching file from the configured directory when available; otherwise use the bundled template only with the user's explicit choice.
-- [Bundled Macro-feature template, French](./assets/template_macro_feature.md) / [English](./assets/template_macro_feature.en.md)
-- [Bundled User requirement template, French](./assets/template_user_requirement.md) / [English](./assets/template_user_requirement.en.md)
-- [Bundled Portfolio template, French](./assets/template_portfolio.md) / [English](./assets/template_portfolio.en.md)
-- [Bundled Defect template, French](./assets/template_defect.md) / [English](./assets/template_defect.en.md)
-- [Jira settings template, French](./assets/template_jira_config.md) / [English](./assets/template_jira_config.en.md)
-- [GitHub settings template, French](./assets/template_github_config.md) / [English](./assets/template_github_config.en.md)
+- [Bundled Macro-feature template, French](./assets/work-items/template_macro_feature.md) / [English](./assets/work-items/template_macro_feature.en.md)
+- [Bundled User requirement template, French](./assets/work-items/template_user_requirement.md) / [English](./assets/work-items/template_user_requirement.en.md)
+- [Bundled Portfolio template, French](./assets/work-items/template_portfolio.md) / [English](./assets/work-items/template_portfolio.en.md)
+- [Bundled Defect template, French](./assets/work-items/template_defect.md) / [English](./assets/work-items/template_defect.en.md)
+- [Jira settings template, French](./assets/backends/jira/template_jira_config.md) / [English](./assets/backends/jira/template_jira_config.en.md)
+- [GitHub settings template, French](./assets/backends/github-project/template_github_config.md) / [English](./assets/backends/github-project/template_github_config.en.md)
 
 ## Step 1 - Choose the destination and work-item category
 

@@ -65,13 +65,23 @@ plugins/
           template_macro_feature.en.md
           template_user_requirement.md
           template_user_requirement.en.md
-          template_defect.md
-          template_defect.en.md
-          template_jira_config.md
-          template_jira_config.en.md
-          template_github_config.md
-          template_github_config.en.md
           work-items-config.example.yaml
+          work-items/
+            template_portfolio.md
+            template_portfolio.en.md
+            template_macro_feature.md
+            template_macro_feature.en.md
+            template_user_requirement.md
+            template_user_requirement.en.md
+            template_defect.md
+            template_defect.en.md
+          backends/
+            jira/
+              template_jira_config.md
+              template_jira_config.en.md
+            github-project/
+              template_github_config.md
+              template_github_config.en.md
 ```
 
 To add a plugin or skill, see [CONTRIBUTING.md](CONTRIBUTING.md). Before publishing a personal skill, check its dependencies, secrets, and redistribution rights.
