@@ -17,7 +17,7 @@
     {
       "name": "peakpatterns-arch-drafting",
       "description": "Architecture decision records and multi-project work items for Jira and GitHub / Décisions d'architecture et fiches de travail multi-projets pour Jira et GitHub",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "source": "./plugins/peakpatterns-arch-drafting"
     }
   ]
