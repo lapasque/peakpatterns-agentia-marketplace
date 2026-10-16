@@ -1,6 +1,6 @@
 # ⚙️ GitHub creation settings
 
-> Complete this file after the Initiative, Epic, or User Story draft has been validated.
+> Complete this file after the Portfolio, Macro-feature, or User requirement draft has been validated.
 > Each target creates an issue in a repository, then adds it to an existing GitHub Projects board.
 > Issue properties and Project fields are distinct.
 > **General settings** are defaults applied to every target.
@@ -10,9 +10,10 @@
 ## 📄 Source work item
 
 * **Validated work-item file**: [path/to/work-item.md]
-* **Requested category**: [Initiative | Epic | User Story]
+* **Requested generic level**: [Portfolio | Macro-feature | User requirement | Defect]
 * **Issue title**: [xxx]
 * **Requested GitHub type**: [exact type, if configured in the organization; otherwise leave blank]
+* **Portfolio grouping**: [repository milestone or existing Project view; no direct GitHub type]
 
 ## 🌐 General settings
 
@@ -43,7 +44,9 @@
 | GitHub owner | [organization or user] |
 | Repository | [repository name] |
 | Existing Project | [Project URL or owner/number] |
+| Portfolio grouping | [existing repository milestone or existing Project view] |
 | GitHub type | [exact type, override, or (none)] |
+| Parent issue / parent-child role | [URL or owner/repo#number; specify Feature parent or child] |
 
 ### Target 2
 
@@ -58,7 +61,18 @@
 
 ## 🎚️ Type and field validation
 
-Issue types are configured at the organization level and may differ between organizations. The skill checks available types and Project field options through the available GitHub integration. Initiative, Epic, and User Story are drafting categories; do not assume an equivalent issue type exists.
+| Jira | GitHub | Use in GitHub Projects |
+|---|---|---|
+| Initiative | No direct type | Existing repository milestone or existing Project view whose filters include the issue; neither creates an Initiative hierarchy. |
+| Epic | Feature | Parent issue containing multiple sub-issues. |
+| User Story | Feature | Feature issue nested under its parent, when applicable. |
+| Task | Task | Technical work, maintenance, or refactoring. |
+| Bug | Bug | Defect to track and correct. |
+| Sub-task | Task | Sub-issue nested under a Feature or Task. |
+
+GitHub issue types are organization-defined and may be changed or disabled. The skill checks available types through the GitHub integration. Parent/sub-issue relationships are separate from issue types and are not enforced by GitHub.
+
+A Project view is a grouping/filter, not a property assigned to an issue. Use only existing milestones or views unless the integration can create or modify them and the user confirms.
 
 Labels, assignees, milestones, and parent issues belong to the repository/issue. Status and custom fields belong to the Project. GitHub does not provide a standard issue due-date or component field.
 

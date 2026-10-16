@@ -1,13 +1,36 @@
 version: 1
 
+backend:
+  type: github-project # Choose: jira | github-project | custom
+
 templates:
   directory: "C:/Users/your-name/Documents/work-item-templates"
+  # Set to null only when explicitly choosing the bundled templates.
 
 # Required French files in the directory:
-#   template_epic.md
-#   template_initiative.md
-#   template_userstory.md
+#   template_portfolio.md
+#   template_macro_feature.md
+#   template_user_requirement.md
+#   template_defect.md
 # Optional English files:
-#   template_epic.en.md
-#   template_initiative.en.md
-#   template_userstory.en.md
+#   template_portfolio.en.md
+#   template_macro_feature.en.md
+#   template_user_requirement.en.md
+#   template_defect.en.md
+
+# For a custom backend, replace the backend block with a configured MCP server
+# or installed plugin/skill adapter and exact tool names exposed by the client.
+# The Linear names below are illustrative only; replace them with actual tool names.
+# Never put credentials or tokens here.
+# backend:
+#   type: custom
+#   custom:
+#     name: "Linear"
+#     adapter: "linear-mcp" # Exact MCP server alias or installed plugin/skill name
+#     operations:
+#       search: "linear_search_issues"
+#       inspect: "linear_get_team_schema"
+#       create: "linear_create_issue"
+#       update: "linear_update_issue"
+#       verify: "linear_get_issue"
+#       link_parent: "linear_create_relation" # Optional

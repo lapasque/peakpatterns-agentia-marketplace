@@ -18,9 +18,9 @@ The profile is private to the user's environment and is not part of the plugin. 
 
 ## Configure work-item templates
 
-On first use of `create-work-items`, ask the skill to **configure work-item templates** and provide a directory containing the templates to use. The skill stores the directory path in the private profile `~/.peakpatterns/create-work-items.yaml` (Windows: `%USERPROFILE%/.peakpatterns/create-work-items.yaml`); it does not copy the template contents into the profile. See the [example profile](plugins/peakpatterns-arch-drafting/skills/create-work-items/assets/work-items-config.example.yaml) for the expected path and filenames.
+On first use of `create-work-items`, ask the skill to **configure work items**. Choose a default backend (Jira, GitHub Projects, or a custom adapter) and either provide a template directory or explicitly select the bundled templates. The skill stores these preferences in the private profile `~/.peakpatterns/create-work-items.yaml` (Windows: `%USERPROFILE%/.peakpatterns/create-work-items.yaml`). It reuses the configured backend in later sessions instead of asking each time. See the [example profile](plugins/peakpatterns-arch-drafting/skills/create-work-items/assets/work-items-config.example.yaml).
 
-The directory must contain `template_epic.md`, `template_initiative.md`, and `template_userstory.md`. English variants use the corresponding `.en.md` filenames. If the profile, directory, or requested language variant is unavailable, the skill asks whether to use the corresponding bundled template for the current request; it never switches silently. Profile changes require user confirmation; if the client cannot write to the profile path, it provides the YAML for the user to place there.
+The directory must contain `template_portfolio.md`, `template_macro_feature.md`, `template_user_requirement.md`, and `template_defect.md`. English variants use the corresponding `.en.md` filenames. For a custom backend, configure the exact MCP server or installed plugin/skill adapter and its available operation tool names; the skill verifies that the adapter is connected and will not silently choose another backend. Credentials and tokens remain in the agent client, not the profile. Explicit per-request backend choices override the saved default for that request without changing it.
 
 ## Catalogue
 
@@ -59,17 +59,29 @@ plugins/
       create-work-items/
         SKILL.md
         assets/
-          template_epic.md
-          template_epic.en.md
-          template_initiative.md
-          template_initiative.en.md
-          template_userstory.md
-          template_userstory.en.md
-          template_jira_config.md
-          template_jira_config.en.md
-          template_github_config.md
-          template_github_config.en.md
+          template_portfolio.md
+          template_portfolio.en.md
+          template_macro_feature.md
+          template_macro_feature.en.md
+          template_user_requirement.md
+          template_user_requirement.en.md
           work-items-config.example.yaml
+          work-items/
+            template_portfolio.md
+            template_portfolio.en.md
+            template_macro_feature.md
+            template_macro_feature.en.md
+            template_user_requirement.md
+            template_user_requirement.en.md
+            template_defect.md
+            template_defect.en.md
+          backends/
+            jira/
+              template_jira_config.md
+              template_jira_config.en.md
+            github-project/
+              template_github_config.md
+              template_github_config.en.md
 ```
 
 To add a plugin or skill, see [CONTRIBUTING.md](CONTRIBUTING.md). Before publishing a personal skill, check its dependencies, secrets, and redistribution rights.
