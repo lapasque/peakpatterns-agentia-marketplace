@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "peakpatterns-arch-drafting",
-  "version": "0.7.0",
-  "description": "Architecture decision records and multi-project work items for Jira and GitHub / Décisions d'architecture et fiches de travail multi-projets pour Jira et GitHub",
+  "version": "0.8.0",
+  "description": "Architecture decision records, Renovate dependency analysis, and multi-project work items for Jira and GitHub / Décisions d'architecture, analyse des mises à jour Renovate et fiches de travail multi-projets pour Jira et GitHub",
   "author": {
     "name": "lapasque"
   },
   "repository": "https://github.com/lapasque/peakpatterns-agentia-marketplace",
-  "keywords": ["adr", "architecture", "confluence", "jira", "github", "projects"]
+  "keywords": ["adr", "architecture", "confluence", "jira", "github", "projects", "renovate", "dependencies", "security"]
 }

@@ -1,0 +1,5 @@
+version: 1
+
+repositories:
+  - repository_name: "example-repository"
+    functional_description: "Describe the application's purpose, its users, and the business process it supports."

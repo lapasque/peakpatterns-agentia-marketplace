@@ -27,7 +27,7 @@ The directory must contain `template_portfolio.md`, `template_macro_feature.md`,
 | Plugin | Skill | Usage |
 | --- | --- | --- |
 | [peakpatterns-marketplace-maintenance](plugins/peakpatterns-marketplace-maintenance/) | [publish-portable-skill](plugins/peakpatterns-marketplace-maintenance/skills/publish-portable-skill/SKILL.md) | Concevoir, verifier et publier un nouveau skill portable dans ce registre. |
-| [peakpatterns-arch-drafting](plugins/peakpatterns-arch-drafting/) | [adr-drafting](plugins/peakpatterns-arch-drafting/skills/adr-drafting/SKILL.md), [create-work-items](plugins/peakpatterns-arch-drafting/skills/create-work-items/SKILL.md) | Draft architecture decision records and multi-project work items for Jira and GitHub / Rédiger des décisions d'architecture et des fiches multi-projets pour Jira et GitHub. |
+| [peakpatterns-arch-drafting](plugins/peakpatterns-arch-drafting/) | [adr-drafting](plugins/peakpatterns-arch-drafting/skills/adr-drafting/SKILL.md), [analyze-renovate-pr](plugins/peakpatterns-arch-drafting/skills/analyze-renovate-pr/SKILL.md), [create-work-items](plugins/peakpatterns-arch-drafting/skills/create-work-items/SKILL.md) | Draft architecture decision records, explain Renovate dependency updates, and draft multi-project work items for Jira and GitHub / Rédiger des décisions d'architecture, expliquer les mises à jour Renovate et préparer des fiches de travail multi-projets. |
 
 - **VS Code / GitHub Copilot**: add `lapasque/peakpatterns-agentia-marketplace` to the `chat.plugins.marketplaces` setting, then search for `@agentPlugins` in the Extensions view and install the desired plugin. Enable `chat.plugins.enabled` if needed. Access to the private repository requires GitHub authentication.
 - **GitHub Copilot CLI**: run `copilot plugin marketplace add lapasque/peakpatterns-agentia-marketplace`, then `copilot plugin install peakpatterns-arch-drafting@peakpatterns-agentia-marketplace`.
@@ -56,6 +56,9 @@ plugins/
         assets/template.md
         assets/template.en.md
         assets/adr-config.example.yaml
+      analyze-renovate-pr/
+        SKILL.md
+        assets/renovate-context.example.yaml
       create-work-items/
         SKILL.md
         assets/
